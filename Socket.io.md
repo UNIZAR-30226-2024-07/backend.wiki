@@ -1,6 +1,6 @@
 # Socket.io (Servidor)
 
-La documentación de Socket.io es bastante buena. Esto es un resumen de lo que se utiliza en el servidor. La información se extrajo de [https://socket.io/]
+La documentación de Socket.io es bastante buena. Esto es un resumen de lo que se utiliza en el servidor. La información se extrajo de (https://socket.io/)[https://socket.io/]
 
 - `socket.on("event", callback)`: establece un listener para el evento "event" y se ejecuta *callback* tras recibirlo.
 - `socket.emit("evento")`: manda a todos los procesos abiertos el evento "evento".
