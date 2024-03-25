@@ -1,5 +1,7 @@
 # Socket.io (Servidor)
 
+La documentación de Socket.io es bastante buena. Esto es un resumen de lo que se utiliza en el servidor. La información se extrajo de [https://socket.io/]
+
 - `socket.on("event", callback)`: establece un listener para el evento "event" y se ejecuta *callback* tras recibirlo.
 - `socket.emit("evento")`: manda a todos los procesos abiertos el evento "evento".
 - `socket.join("room")`: mete a la conexión actual en una especie de sala. Esto sirve para poder enviar mensajes a un determinado grupo de conexiones.
