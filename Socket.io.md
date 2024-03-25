@@ -7,7 +7,7 @@
 
 El manejo de eventos en el servidor se realiza de la siguiente manera:
 
-```
+```js
 io.on("connection", async (socket) => {
     socket.on("evento1", callback1)
     socket.on("evento2", callback2)
