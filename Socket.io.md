@@ -57,8 +57,8 @@ socket.emit("create private board", { body: { name: name,
 name = ... // Nombre de la partida privada
 password = ... // Contraseña de la partida
 userID = ... // ID del usuario que solicita entrar a una partida
-socket.emit("create private board", { body: { name: name, 
-                                              password: password }})
+socket.emit("enter private board", { body: { name: name, 
+                                             password: password }})
 ```
 
 ### Recibo de respuesta
