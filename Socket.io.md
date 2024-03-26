@@ -47,9 +47,16 @@ socket.on("starting tournament board", (boardId) => {
 ```js
 name = ... // Nombre de la partida privada
 password = ... // Contraseña de la partida
+bankLevel = ... // Nombre del nivel de la banca: 'beginner', 'medium' ó 'expert'
+numPlayers = ... // Un número del 2 al 4
+bet = ... // Apuesta fija de la partida en cada ronda
 userID = ... // ID del usuario que solicita crear la partida
 socket.emit("create private board", { body: { name: name, 
-                                              password: password }})
+                                              password: password,
+                                              bankLevel: bankLevel,
+                                              numPlayers: numPlayers,
+                                              bet: bet,
+                                              userId: userId }})
 ```
 
 ### Solicitud de entrada a una partida
@@ -58,7 +65,8 @@ name = ... // Nombre de la partida privada
 password = ... // Contraseña de la partida
 userID = ... // ID del usuario que solicita entrar a una partida
 socket.emit("enter private board", { body: { name: name, 
-                                             password: password }})
+                                             password: password,
+                                             userId: userId }})
 ```
 
 ### Recibo de respuesta
