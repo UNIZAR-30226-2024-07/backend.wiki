@@ -1,3 +1,15 @@
+# Socket.io (Cliente)
+
+La documentación de Socket.io es bastante buena. Esto es un resumen de lo que se utiliza en el servidor. La información se extrajo de https://socket.io/
+
+*Import necesario*:
+
+´´´js
+import io from "socket.io-client"
+´´´
+
+
+
 # Socket.io (Servidor)
 
 La documentación de Socket.io es bastante buena. Esto es un resumen de lo que se utiliza en el servidor. La información se extrajo de https://socket.io/
