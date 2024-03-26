@@ -9,7 +9,7 @@ import io from "socket.io-client"
 ```
 
 ---
-## Partida pública
+## **Partida pública**
 ### Solicitud
 ```js
 typeID = ... // ID del tipo de partida pública
@@ -25,7 +25,8 @@ socket.on("starting public board", (boardId) => {
 })
 ```
 
-## Partida de torneo
+---
+## **Partida de torneo**
 ### Solicitud
 ```js
 tournamentID = ... // ID del torneo que se quiere jugar
@@ -43,7 +44,8 @@ socket.on("starting tournament board", (boardId) => {
 })
 ```
 
-## Partida privada
+---
+## **Partida privada**
 ### Solicitud de creación de partida
 ```js
 name = ... // Nombre de la partida privada
