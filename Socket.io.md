@@ -2,7 +2,7 @@
 
 La documentación de Socket.io es bastante buena. Esto es un resumen de lo que se utiliza en el servidor. La información se extrajo de https://socket.io/
 
-**Import necesario:**
+**Import necesario (React):**
 
 ```js
 import io from "socket.io-client"
@@ -13,12 +13,13 @@ import io from "socket.io-client"
 ```js
 typeID = ... // ID del tipo de partida pública
 userID = ... // ID del usuario que solicita jugar
-socket.emit("enter public board", { body: { typeId: typeID, userId: userID }})
+socket.emit("enter public board", { body: { typeId: typeID, 
+                                            userId: userID }})
 ```
 
 ### Recibo de respuesta
 ```js
-socket.on("starting public board", () => {
+socket.on("starting board", () => {
     ...
 })
 ```
@@ -30,9 +31,42 @@ tournamentID = ... // ID del torneo que se quiere jugar
 round = ... // Ronda en la que se va a jugar el torneo: 8, 4, 2 ó 1
 userID = ... // ID del usuario que solicita jugar
 socket.emit("enter tournament board", { body: { tournamentId: tournamentID, 
-                                                round: round, userId: userID }})
+                                                round: round,
+                                                userId: userID }})
 ```
 
+### Recibo de respuesta
+```js
+socket.on("starting board", () => {
+    ...
+})
+```
+
+## Partida privada
+### Solicitud de creación de partida
+```js
+name = ... // Nombre de la partida privada
+password = ... // Contraseña de la partida
+userID = ... // ID del usuario que solicita crear la partida
+socket.emit("create private board", { body: { name: name, 
+                                              password: password }})
+```
+
+### Solicitud de entrada a una partida
+```js
+name = ... // Nombre de la partida privada
+password = ... // Contraseña de la partida
+userID = ... // ID del usuario que solicita entrar a una partida
+socket.emit("create private board", { body: { name: name, 
+                                              password: password }})
+```
+
+### Recibo de respuesta
+```js
+socket.on("starting board", () => {
+    ...
+})
+```
 
 ---
 # Socket.io (Servidor)
