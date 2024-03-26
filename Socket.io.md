@@ -8,7 +8,7 @@ La documentación de Socket.io es bastante buena. Esto es un resumen de lo que s
 import io from "socket.io-client"
 ```
 
-*---*
+---
 ## Partida pública
 ### Solicitud
 ```js
