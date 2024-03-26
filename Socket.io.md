@@ -19,7 +19,7 @@ socket.emit("enter public board", { body: { typeId: typeID,
 
 ### Recibo de respuesta
 ```js
-socket.on("starting board", () => {
+socket.on("starting public board", (boardId) => {
     ...
 })
 ```
@@ -37,7 +37,7 @@ socket.emit("enter tournament board", { body: { tournamentId: tournamentID,
 
 ### Recibo de respuesta
 ```js
-socket.on("starting board", () => {
+socket.on("starting tournament board", (boardId) => {
     ...
 })
 ```
@@ -63,7 +63,7 @@ socket.emit("enter private board", { body: { name: name,
 
 ### Recibo de respuesta
 ```js
-socket.on("starting board", () => {
+socket.on("starting private board", (boardId) => {
     ...
 })
 ```
