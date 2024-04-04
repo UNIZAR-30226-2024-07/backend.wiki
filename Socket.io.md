@@ -16,3 +16,13 @@ io.on("connection", async (socket) => {
     ...
 }
 ```
+
+
+# Diagrama Interacción Creación y Transcurso de Partidas
+
+- Partidas públicas
+- Partidas de torneo
+- Partidas privadas
+
+# Diagrama Interacción Chat dentro de una partida
+[Diagrama aquí](https://app.diagrams.net/#G1aGePqxv9fsrI72fVzmkONutOksQVxM3R#%7B%22pageId%22%3A%22uvIJ8l0mhuSEEK0q06Ek%22%7D)
