@@ -20,9 +20,9 @@ io.on("connection", async (socket) => {
 
 # Diagrama Interacción Creación y Transcurso de Partidas
 
-- Partidas públicas
-- Partidas de torneo
-- Partidas privadas
+- [Partidas públicas](https://app.diagrams.net/#G13T8BPZyS3_LNoz_B-uiv284yKqRw6QVl#%7B%22pageId%22%3A%22BL38K888xjQC76GutR9j%22%7D)
+- [Partidas de torneo](https://app.diagrams.net/#G1hJ6CKsFCZIhHSOalctb87s3EUMQ9372u#%7B%22pageId%22%3A%22tCH-yPOtobpTjjhD5qS2%22%7D)
+- [Partidas privadas](https://app.diagrams.net/#G1MUBm5rGMo1haqkbJ3FVm2aTI4S2yiKPN#%7B%22pageId%22%3A%22qcTbiWtw9bTqedKaxkVv%22%7D)
 
 # Diagrama Interacción Chat dentro de una partida
 [Diagrama aquí](https://app.diagrams.net/#G1aGePqxv9fsrI72fVzmkONutOksQVxM3R#%7B%22pageId%22%3A%22uvIJ8l0mhuSEEK0q06Ek%22%7D)
