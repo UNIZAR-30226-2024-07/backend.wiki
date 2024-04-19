@@ -102,6 +102,7 @@ socket.on("play hand", // COMPLETAR CON LO ENVIADO (INFO INICIAL DE RONDA) => {
 socket.emit("players deleted", (playersToDelete) => {
    // playersToDelete es un vector de userId
 })
+```
 
 Si uno de los usuarios expulsados eres tú mismo, en Frontend deberá de salirse de la partida.
 
