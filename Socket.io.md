@@ -117,7 +117,8 @@ socket.on("hand results", // COMPLETAR con la estructura devuelta)
 **9. Fin de partida**: se recibe el evento que indica fin de partida. Contiene info de los resultados de la partida
 
 ```js
-socket.on("finish board", // COMPLETAR: resultados devueltos
+socket.on("finish board", // COMPLETAR: resultados devueltos)
+```
 
 ---
 
