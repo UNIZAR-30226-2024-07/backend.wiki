@@ -192,6 +192,7 @@ socket.on("hand results", // COMPLETAR con la estructura devuelta)
 
 ```js
 socket.on("finish board", // COMPLETAR: resultados devueltos)
+```
 
 ---
 
