@@ -18,7 +18,7 @@ io.on("connection", async (socket) => {
 }
 ```
 
-
+---
 # Diagrama Interacción Creación y Transcurso de Partidas
 
 - [Partidas públicas](https://app.diagrams.net/#G13T8BPZyS3_LNoz_B-uiv284yKqRw6QVl#%7B%22pageId%22%3A%22BL38K888xjQC76GutR9j%22%7D)
@@ -27,9 +27,11 @@ io.on("connection", async (socket) => {
 
 Aunque aquí están descritos los flujos de interacción entre Backend y Frontend, en apartados posteriores se explica en detalle los argumentos de cada evento así como su orden.
 
+---
 # Diagrama Interacción Chat dentro de una partida
 [Diagrama aquí](https://app.diagrams.net/#G1aGePqxv9fsrI72fVzmkONutOksQVxM3R#%7B%22pageId%22%3A%22uvIJ8l0mhuSEEK0q06Ek%22%7D)
 
+---
 # Partidas Privadas
 
 A una partida privada se puede acceder de dos modos distintos (1.1.1. y 1.1.2.):
