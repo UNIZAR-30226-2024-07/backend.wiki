@@ -32,7 +32,7 @@ Aunque aquí están descritos los flujos de interacción entre Backend y Fronten
 
 # Partidas Privadas
 
-A una partida privada se puede acceder de dos modos distintos (1.1 y 1.2):
+A una partida privada se puede acceder de dos modos distintos (1.1.1. y 1.1.2.):
 
 **1. Acceso a partida privada**
 
@@ -118,3 +118,150 @@ socket.on("hand results", // COMPLETAR con la estructura devuelta)
 
 ```js
 socket.on("finish board", // COMPLETAR: resultados devueltos
+
+---
+
+# Partidas Públicas
+
+**1. Acceso a partida pública**
+
+**1.1. Petición de entrada a partida pública**
+
+```js
+// userId es del usuario que solicita
+socket.emit("enter public board", { body: { typeId: ..., 
+                                            userId: ... }})
+```
+
+**1.2. Respuesta**: solo se recibe respuesta en caso de error. Si el usuario queda esperando correctamente a jugadores para comenzar la partida, no se recibe respuesta alguna.
+
+```js
+socket.on("error", (args) => {
+   // Campos de args: status, message
+}
+```
+
+**2. Recibo de evento de inicio de partida**: se recibe el siguiente evento significando esto que ya existe el número mínimo de jugadores necesario para comenzar la partida
+
+```js
+socket.on("starting public board", (boardId) => {
+   ...
+}
+```
+
+**3. Partida establecida**: una vez se tiene el boardId, se deberá hacer una petición corriente a la BD: boardById (ver Documentación). Si el usuario tiene el campo guest a **true**, entonces este tendrá que emitir el siguiente evento:
+
+```js
+socket.emit("players public ready", { body: { boardId: ... } })
+```
+
+**4. Inicio de ronda**: la partida está lista para comenzar. A partir del momento en el que los usuarios reciben este evento, tendrán 30 segundos para jugar y confirmar su jugada (en el siguiente punto se explica cómo se juega y confirma):
+
+```js
+socket.on("play hand", // COMPLETAR CON LO ENVIADO (INFO INICIAL DE RONDA) => {
+   ...
+}) 
+```
+
+**5. Realizar jugada**: existen todas estas funciones disponibles en la Documentación del Backend. Recalcar que estas funciones NO usan Socket.io. Aquí se hace un breve resumen:
+
+- **drawCard**: devuelve una carta, es decir, el usuario solicita una carta.
+- **double**: se dobla la apuesta, se recibe una carta y se planta el jugador (no deberá pedir plantarse porque ya se ha planteado). Solo es posible de realizar en la primera jugada (no se ha realizado ninguna acción). **IMPORTANTE**: sería conveniente que Frontend se encargara de que el botón de doblar no estuviera presente cuando no se puede realizar la acción. Tener en cuenta que si se divide una jugada, se puede doblar en la primera acción de cada una de las dos jugadas divididas.
+- **split**: si las dos cartas iniciales son iguales, se podrá tener dos jugadas en la misma mano. Una mano dividida no puede volver a ser dividida. **IMPORTANTE**: sería conveniente que Frontend se encargara de que el botón de dividir no estuviera presente cuando no se puede realizar la acción.
+- **stick**: confirma la jugada.
+
+**6. Eliminación usuarios inactivos**: si algún usuario ha sido eliminado por dos jugadas inactivo, se recibirá este evento informando de qué usuarios han sido expulsados. Este evento solo se recibirá por tanto si algún usuario es expulsado.
+
+```js
+socket.emit("players deleted", (playersToDelete) => {
+   // playersToDelete es un vector de userId
+})
+```
+
+Si uno de los usuarios expulsados eres tú mismo, en Frontend deberá de salirse de la partida.
+
+**7. Recibo de resultados de mano**: se recibe el resultado de la mano finalizada en el siguiente.
+
+```js
+socket.on("hand results", // COMPLETAR con la estructura devuelta)
+```
+
+**8.** Mientras que no se reciba el evento del punto 9, se volverá al del punto 4.
+
+**9. Fin de partida**: se recibe el evento que indica fin de partida. Contiene info de los resultados de la partida
+
+```js
+socket.on("finish board", // COMPLETAR: resultados devueltos)
+
+---
+
+# Partidas de Torneo
+
+**1. Acceso a partida de torneo**
+
+**1.1. Petición de entrada a partida de torneo**
+
+```js
+// userId es del usuario que solicita
+socket.emit("enter tournament board", { body: { tournamentId: tournamentID, 
+                                                userId: userID }})
+```
+
+**1.2. Respuesta**: solo se recibe respuesta en caso de error. Si el usuario queda esperando correctamente a jugadores para comenzar la partida, no se recibe respuesta alguna.
+
+```js
+socket.on("error", (args) => {
+   // Campos de args: status, message
+}
+```
+
+**2. Recibo de evento de inicio de partida**: se recibe el siguiente evento significando esto que ya existe el número mínimo de jugadores necesario para comenzar la partida
+
+```js
+socket.on("starting tournament board", (boardId) => {
+   ...
+}
+```
+
+**3. Partida establecida**: una vez se tiene el boardId, se deberá hacer una petición corriente a la BD: boardById (ver Documentación). Si el usuario tiene el campo guest a **true**, entonces este tendrá que emitir el siguiente evento:
+
+```js
+socket.emit("players tournament ready", { body: { boardId: ... } })
+```
+
+**4. Inicio de ronda**: la partida está lista para comenzar. A partir del momento en el que los usuarios reciben este evento, tendrán 30 segundos para jugar y confirmar su jugada (en el siguiente punto se explica cómo se juega y confirma):
+
+```js
+socket.on("play hand", // COMPLETAR CON LO ENVIADO (INFO INICIAL DE RONDA) => {
+   ...
+}) 
+```
+
+**5. Realizar jugada**: existen todas estas funciones disponibles en la Documentación del Backend. Recalcar que estas funciones NO usan Socket.io. Aquí se hace un breve resumen:
+
+- **drawCard**: devuelve una carta, es decir, el usuario solicita una carta.
+- **stick**: confirma la jugada.
+**IMPORTANTE**: el double y el split no se pueden realizar en partidas de torneo.
+
+**6. Eliminación usuarios inactivos**: si algún usuario ha sido eliminado por dos jugadas inactivo, se recibirá este evento informando de qué usuarios han sido expulsados. Este evento solo se recibirá por tanto si algún usuario es expulsado.
+
+```js
+socket.emit("players deleted", (playersToDelete) => {
+   // playersToDelete es un vector de userId
+})
+```
+
+Si uno de los usuarios expulsados eres tú mismo, en Frontend deberá de salirse de la partida.
+
+**7. Recibo de resultados de mano**: se recibe el resultado de la mano finalizada en el siguiente evento.
+
+```js
+socket.on("hand results", // COMPLETAR con la estructura devuelta)
+```
+
+**8.** Mientras que no se reciba el evento del punto 9, se volverá al del punto 4.
+
+**9. Fin de partida**: se recibe el evento que indica fin de partida. Contiene info de los resultados de la partida
+
+```js
+socket.on("finish board", // COMPLETAR: resultados devueltos)
