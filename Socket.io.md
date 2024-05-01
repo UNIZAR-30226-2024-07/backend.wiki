@@ -126,6 +126,10 @@ socket.on("finish board", // COMPLETAR: resultados devueltos)
 
 # Partidas Públicas
 
+> Ejemplo en React:
+> - Pagina: [PublicBoard.jsx](https://github.com/UNIZAR-30226-2024-07/Frontend_Web/blob/main/src/Pages/PublicBoard/PublicBoard.jsx)
+> - Funciones: [PublicBoardFunctions.jsx](https://github.com/UNIZAR-30226-2024-07/Frontend_Web/blob/main/src/Pages/PublicBoard/PublicBoardFunctions.jsx)
+
 **1. Acceso a partida pública**
 
 **1.1. Petición de entrada a partida pública**
