@@ -34,6 +34,10 @@ Aunque aquí están descritos los flujos de interacción entre Backend y Fronten
 ---
 # Partidas Privadas
 
+> Ejemplo en React:
+> - Pagina: [PrivateBoard.jsx](https://github.com/UNIZAR-30226-2024-07/Frontend_Web/blob/main/src/Pages/PrivateBoard/PrivateBoard.jsx)
+> - Funciones: [PrivateBoardFunctions.jsx](https://github.com/UNIZAR-30226-2024-07/Frontend_Web/blob/main/src/Pages/PrivateBoard/PrivateBoardFunctions.jsx)
+
 A una partida privada se puede acceder de dos modos distintos (1.1.1. y 1.1.2.):
 
 **1. Acceso a partida privada**
@@ -204,6 +208,10 @@ socket.on("finish board", // COMPLETAR: resultados devueltos)
 ---
 
 # Partidas de Torneo
+
+> Ejemplo en React:
+> - Pagina: [TournamentBoard.jsx](https://github.com/UNIZAR-30226-2024-07/Frontend_Web/blob/main/src/Pages/TournamentBoard/TournamentBoard.jsx)
+> - Funciones: [TournamentBoardFunctions.jsx](https://github.com/UNIZAR-30226-2024-07/Frontend_Web/blob/main/src/Pages/TournamentBoard/TournamentBoardFunctions.jsx)
 
 **1. Acceso a partida de torneo**
 
