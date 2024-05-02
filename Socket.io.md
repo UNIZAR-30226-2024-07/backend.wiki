@@ -32,6 +32,46 @@ Aunque aquí están descritos los flujos de interacción entre Backend y Fronten
 [Diagrama aquí](https://app.diagrams.net/#G1aGePqxv9fsrI72fVzmkONutOksQVxM3R#%7B%22pageId%22%3A%22uvIJ8l0mhuSEEK0q06Ek%22%7D)
 
 ---
+# Chat
+**1. Envío de mensajes**: <type> es { tournament | public | private } dependiendo el tipo de partida en el que nos encontremos
+
+```jsx
+socket.emit("new <type> message", { body: { boardId: boardId,
+                                                userId: user._id,
+                                                message: newMessage }})
+```
+
+**2. Recibo de mensaje**:
+
+```jsx
+socket.on("new message", (args) => {
+    // args tiene tres campos: message, name y userId
+    const message = args.message // Cuerpo del mensaje recibido
+    const name = args.name // Nick del usuario que emite el mensaje recibido
+    const userId = args.userId // Id del usuario que emite el mensaje recibido
+
+    // Se añade al messages el mensaje message junto con su emisor
+    setMessages(prevMessages => [
+        ...prevMessages,
+        { message, name, userId }
+    ])
+})
+```
+
+**3. IMPORTANTE:** a la hora de mostrar los mensajes, lo que habíamos pensado es que se muestre el nickname del usuario si es distinto del nick del jugador. Si son iguales, es decir, el mensaje que llega lo he enviado yo mismo, mostrar un "Yo".
+
+```jsx
+{/* Renderizar cada mensaje */}
+{messages.map((message, index) => (
+    <div className="message" key={index}>
+        <p className="emitter">{message.userId === user._id ? 'Yo' : message.name }</p>
+        <p className="msg-text">{message.message}</p>
+    </div>
+))}
+```
+
+---
+
 # Partidas Privadas
 
 > Ejemplo en React:
