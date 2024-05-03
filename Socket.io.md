@@ -169,7 +169,7 @@ Si uno de los usuarios expulsados eres tú mismo, en Frontend deberá de salirse
 userId:      // Id del usuario
 userNick:   // Nick del usuario
 cards:    // [[ cards ]]  Es un vector de vectores de cartas. Es decir habrá: cards[0] (cartas mano 1) y cards[1] (cartas mano 2). 
-//Si está alguno de los vectores vacío significa que el jugador no ha confirmado dicha la jugada (no actualizar info dicho jugador, sino en vez de seguir con las cartas iniciales del jugador, se actualizará y se perderá dicha información)
+//Si está alguno de los vectores vacío significa que el jugador no ha confirmado dicha la jugada
 total:   // [ totalCards ]   Es un vector de enteros. Es decir: total[0] (puntuación cartas mano 1) y total[1] (puntuación cartas mano 2)
 coinsEarned:   // [ coinsEarned ]  Es un vector de enteros. Es decir: coinsEarned[0] (monedas ganadas en la mano 0) y coinsEarned[1] (monedas ganadas en la mano 1)
 currentCoins: es un entero. Las monedas que tiene actualmente el usuario.
@@ -280,7 +280,7 @@ Si uno de los usuarios expulsados eres tú mismo, en Frontend deberá de salirse
 userId:      // Id del usuario
 userNick:   // Nick del usuario
 cards:    // [[ cards ]]  Es un vector de vectores de cartas. Es decir habrá: cards[0] (cartas mano 1) y cards[1] (cartas mano 2). 
-//Si está alguno de los vectores vacío significa que el jugador no ha confirmado dicha la jugada (no actualizar info dicho jugador, sino en vez de seguir con las cartas iniciales del jugador, se actualizará y se perderá dicha información)
+//Si está alguno de los vectores vacío significa que el jugador no ha confirmado dicha la jugada
 total:   // [ totalCards ]   Es un vector de enteros. Es decir: total[0] (puntuación cartas mano 1) y total[1] (puntuación cartas mano 2)
 coinsEarned:   // [ coinsEarned ]  Es un vector de enteros. Es decir: coinsEarned[0] (monedas ganadas en la mano 0) y coinsEarned[1] (monedas ganadas en la mano 1)
 currentCoins: es un entero. Las monedas que tiene actualmente el usuario.
@@ -391,7 +391,7 @@ Si uno de los usuarios expulsados eres tú mismo, en Frontend deberá de salirse
 userId:      // Id del usuario
 userNick:   // Nick del usuario
 cards:    // [ cards ]  Es un vector de cartas. 
-//Si está vacío significa que el jugador no ha confirmado la jugada (no actualizar info dicho jugador, sino en vez de seguir con las cartas iniciales del jugador, se actualizará y se perderá dicha información)
+//Si está vacío significa que el jugador no ha confirmado la jugada
 total:   // Puntuación de la mano
 lives: // Vidas que le quedan al jugador. (Pueden ser 0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4). Las vidas iniciales son 4
 
@@ -487,16 +487,6 @@ socket.on("play hand", (initCards) => {
 
 ``` js
 // Contenido de results: Es un vector de:
-
-userId:      // Id del usuario
-userNick:   // Nick del usuario
-cards:    // [[ cards ]]  Es un vector de vectores de cartas. Es decir habrá: cards[0] (cartas mano 1) y cards[1] (cartas mano 2). 
-//Si está alguno de los vectores vacío significa que el jugador no ha confirmado dicha la jugada (no actualizar info dicho jugador, sino en vez de seguir con las cartas iniciales del jugador, se actualizará y se perderá dicha información)
-total:   // [ totalCards ]   Es un vector de enteros. Es decir: total[0] (puntuación cartas mano 1) y total[1] (puntuación cartas mano 2)
-coinsEarned:   // [ coinsEarned ]  Es un vector de enteros. Es decir: coinsEarned[0] (monedas ganadas en la mano 0) y coinsEarned[1] (monedas ganadas en la mano 1)
-currentCoins: es un entero. Las monedas que tiene actualmente el usuario.
-
-// No es necesario guardar las monedas ganadas ni las currentCoins. Pero lo pongo que devuelve eso porque realmente lo devuelve.
 
 // Una componente del vector results será así:
 
